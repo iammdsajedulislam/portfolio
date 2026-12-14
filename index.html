@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Md. Sajedul Islam</title>
-<meta name="claude:search" content="A personal website and portfolio for a sales and distribution leader who works in data science. Visitors read a career summary, a timeline of roles, key results, awards, education and skills, see a research interest in business analytics and AI for sales, and open four GitHub projects with full case studies on churn prediction, a MySQL analytics database and a sales AI assistant. A floating chat box lets visitors write a message that opens as an email. Styled like an enterprise technology site: black masthead, blue accent, sharp-edged tiles and Plex type.">
+<meta name="claude:search" content="A personal website and portfolio for a sales and distribution leader who works in data science. Visitors read a career summary, a timeline of roles, key results, awards, education and skills, see a research interest in business analytics and AI for sales, and open five projects with full case studies on churn prediction, a MySQL analytics database, a sales AI assistant and AI agents at work. A floating chat box lets visitors write a message that opens as an email. Styled like an enterprise technology site: black masthead, blue accent, sharp-edged tiles and Plex type.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -141,7 +141,7 @@ a.tile:hover{background:var(--l1)}
 </style>
 <section class="band" id="projects"><div class="wrap">
 <h2>Projects that turn sales data into decisions</h2>
-<p class="lede">Four public repositories on GitHub: two churn models built on telecom data, a MySQL analytics database and an AI assistant for sales teams.</p>
+<p class="lede">Five projects: two churn models built on telecom data, a MySQL analytics database, an AI assistant for sales teams, and a research study on AI agents and workplace productivity.</p>
 <div class="grid" id="proj"></div>
 <p class="links" style="margin-top:16px"><a href="https://github.com/iammdsajedulislam?tab=repositories">All repositories on GitHub →</a></p>
 </div></section>
@@ -196,7 +196,7 @@ a.tile:hover{background:var(--l1)}
 <section class="band csx" id="case-studies"><div class="wrap">
 <h2>Case studies: data, analysis, model and results</h2>
 <p class="lede">How each project was built, from the raw data and exploratory analysis to the model chosen, its test results and what the predictions are used for. Figures come from each repository's notebook, metrics file and README.</p>
-<nav class="csnav" aria-label="Case studies"><a href="#cs-profit">Telecom churn: profit-driven</a><a href="#cs-telco">Telco churn prediction</a><a href="#cs-retail">RetailPulse MySQL analytics</a><a href="#cs-sales">Sales AI assistant</a></nav>
+<nav class="csnav" aria-label="Case studies"><a href="#cs-profit">Telecom churn: profit-driven</a><a href="#cs-telco">Telco churn prediction</a><a href="#cs-retail">RetailPulse MySQL analytics</a><a href="#cs-sales">Sales AI assistant</a><a href="#cs-ai">AI agents and productivity</a></nav>
 
 <article class="cs" id="cs-profit">
 <header><div><span class="k">Case study · Machine learning · Python, scikit-learn, Streamlit</span><h3>Telecom churn: predictive and profit-driven</h3><p>Two business questions for a mobile operator: who is about to leave, and who is worth a retention offer? A calibrated model predicts each customer's churn probability, then a cost rule decides whom to contact.</p></div>
@@ -297,6 +297,40 @@ a.tile:hover{background:var(--l1)}
 <p class="links"><a href="https://sales-ai-assistant.streamlit.app">Open the live demo ↗</a><a href="https://github.com/iammdsajedulislam/sales-ai-assistant">View code →</a></p></section>
 </div>
 </article>
+
+<article class="cs" id="cs-ai">
+<header><div><span class="k">Case study · Research · Statistics, explainable machine learning, survey analytics</span><h3>AI agent adoption, AI skills and workplace productivity</h3><p>Does using AI agents at work make employees more productive, and for whom? An empirical study of 2024–2026 survey data, combining hierarchical regression, a benchmark of machine learning models and explainable AI (SHAP). Working paper.</p></div>
+<div class="kp"><div><b>523</b>Employees surveyed</div><div><b>16</b>Countries, 11 industries</div><div><b>+23%</b>Productivity at very high usage</div><div><b>0.86</b>AUC, positive-impact classifier</div></div></header>
+<div class="st">
+<section><h4>1 · Data and audit</h4><h5>523 responses and 22 variables, cleaned to 516</h5>
+<ul><li>Online survey of employees across 16 countries, 11 industries, 15 job roles and 8 types of AI agent.</li><li>Category labels standardised (country, industry, company size, job role, age group, skill level).</li><li>Impossible values set to missing rather than guessed: negative or extreme training hours, task counts, AI costs, error rates and a 128% productivity change.</li><li>Variables close to the outcome (hours saved, tasks automated, error rate, job satisfaction, perceived impact) were kept out of the main model to avoid leakage.</li></ul></section>
+<section><h4>2 · Exploratory analysis</h4><h5>Productivity rises steadily with usage and with skill</h5>
+<p>Mean self-reported productivity change by AI agent usage:</p>
+<div class="bars" data-max="30" data-b='[["No usage (13)",0.2],["Low (90)",1.9],["Moderate (174)",6.0],["High (158)",13.2],["Very high (81)",23.0,1]]'></div>
+<p>By AI skill level:</p>
+<div class="bars" data-max="30" data-b='[["Beginner (129)",0.7],["Intermediate (205)",7.8],["Advanced (126)",16.9],["Expert (53)",25.2,1]]'></div>
+<p>Region made no difference (Kruskal–Wallis p = 0.71).</p></section>
+<section><h4>3 · Statistical model</h4><h5>Usage only pays off for people with AI skills</h5>
+<p>Hierarchical OLS with robust (HC3) errors, built in four steps, with ordinal logit, Holm correction and five robustness checks.</p>
+<div class="tw"><table><thead><tr><th>Effect of heavier usage</th><th>Slope</th><th>95% CI</th></tr></thead><tbody><tr><td>Beginners</td><td>−1.08</td><td>−3.94 to 1.78</td></tr><tr class="sel"><td>Experts</td><td>+3.64</td><td>0.81 to 6.48</td></tr><tr><td>Usage × skill interaction</td><td>b = 1.57</td><td>p = .017</td></tr></tbody></table></div>
+<p>Trust in AI and AI skill are the strongest, most stable correlates of productivity (Spearman ρ 0.47 and 0.55).</p></section>
+<section><h4>4 · Machine learning benchmark</h4><h5>Simple models matched complex ones</h5>
+<p>Seven regressors and six classifiers, nested tuning and repeated 5×5 cross-validation. Cross-validated R²:</p>
+<div class="bars" data-max="0.4" data-fmt="3" data-b='[["Ridge",0.366,1],["Lasso",0.359],["Random forest",0.340],["XGBoost",0.335],["Gradient boosting",0.321],["CatBoost",0.314],["Linear regression",0.313]]'></div>
+<p>Tree ensembles were not significantly better than linear models (corrected resampled t-test). Logistic regression separated positive from non-positive perceived impact with a cross-validated AUC of 0.86. A label-permutation test gave R² ≈ −0.05, confirming no leakage.</p></section>
+<section><h4>5 · Explainable AI</h4><h5>Collaboration and skill drive the predictions</h5>
+<p>Mean absolute SHAP value (random forest):</p>
+<div class="bars" data-max="3" data-fmt="2" data-b='[["Human–AI collaboration",2.89,1],["AI skill level",2.46],["Monthly AI cost",1.41],["AI agent usage",0.91],["Trust in AI",0.82],["Training hours",0.30]]'></div>
+<p>SHAP values are read as predictive relevance, not causal effects.</p></section>
+<section><h4>6 · Segmentation</h4><h5>Two kinds of adopter</h5>
+<div class="tw"><table><thead><tr><th>Segment</th><th>People</th><th>Mean change</th><th>Saw a decline</th><th>Positive impact</th></tr></thead><tbody><tr><td>Emerging adopters</td><td>287</td><td>+3.4%</td><td>38%</td><td>40%</td></tr><tr class="sel"><td>Advanced adopters</td><td>229</td><td>+18.4%</td><td>6%</td><td>86%</td></tr></tbody></table></div>
+<p>Advanced adopters use agents more, have more skill and trust, and had about three times the training (22 vs 8 hours).</p>
+<p><b>Takeaway for managers:</b> rolling out AI agents without skills training is unlikely to raise productivity; training and trust come first. All results are associations from cross-sectional data.</p></section>
+<section class="full"><figure class="fgr"><img src="fig-ai-skill.jpg" alt="Line chart of predicted productivity change rising with AI agent usage, with higher lines for advanced and expert users than for beginners and intermediates" width="1300" height="760" loading="lazy"><figcaption>Two-way partial dependence (random forest): predicted productivity change by usage level for each AI skill level.</figcaption></figure></section>
+</div>
+</article>
+
+
 
 </div></section>
 
@@ -419,8 +453,9 @@ const P=[
 {k:'Machine learning · Python',t:'Telecom churn: predictive and profit-driven',d:'A calibrated gradient-boosting model predicts who will leave, then a per-customer cost rule decides who is worth a retention offer. Ships with a Streamlit app, notebook, 6-page client report, tests and CI.',s:[['0.988','ROC-AUC'],['91%','churners found'],['~83%','cost cut vs doing nothing']],tg:['scikit-learn','Streamlit','pandas','pytest'],r:'telecom-churn-profit',cs:'cs-profit'},
 {k:'Machine learning · Live app',t:'Telco customer churn prediction',d:'End-to-end pipeline with baseline benchmarking, cross-validation, hyperparameter tuning and threshold optimisation, deployed as an interactive churn-risk app.',s:[['0.937','ROC-AUC (tuned)'],['87%','test accuracy'],['81%','churn recall']],tg:['Random Forest','Streamlit','Jupyter'],r:'telecom-customer-churn-prediction',cs:'cs-telco',live:'https://telecom-customer-churn-prediction-dkzjmh8mnwhtw3murf6lnk.streamlit.app/'},
 {k:'SQL · Database engineering · Business analytics',t:'RetailPulse: MySQL e-commerce database and analytics',w:1,d:'A production-style MySQL 8 database for a fictional online retailer: a normalised 14-table schema with 1,000 customers of synthetic data, stored procedures, audit triggers and role-based security. It answers 10 stakeholder questions, from yearly KPIs and RFM segmentation to returns and delivery SLAs, and every SQL command is explained with real results.',s:[['14','tables, 3NF'],['128','commented SQL examples'],['10','business questions'],['20/20','tests passing in CI']],tg:['MySQL 8','SQL','Python','Docker','GitHub Actions'],r:'retailpulse-mysql-analytics',cs:'cs-retail'},
-{k:'AI application · Full stack',t:'Sales AI assistant',w:1,d:'An internal sales analytics app where staff ask questions in plain English and get exact answers as KPI cards, tables and charts. Role-based access is enforced on the server, and the AI never writes SQL: it calls seven analytics tools so no number is invented.',s:[['3','user roles'],['7','analytics tools'],['40','automated tests']],tg:['FastAPI','React','PostgreSQL','Claude API','Streamlit','Docker'],r:'sales-ai-assistant',cs:'cs-sales',live:'https://sales-ai-assistant.streamlit.app'}];
-document.getElementById('proj').innerHTML=P.map(p=>`<div class="tile${p.w?' wide':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div><div class="tags">${p.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="links"><a href="#${esc(p.cs)}">Read case study ↓</a><a href="https://github.com/iammdsajedulislam/${esc(p.r)}">View code →</a>${p.live?`<a href="${esc(p.live)}">Open live site ↗</a>`:''}</div></div>`).join('');
+{k:'AI application · Full stack',t:'Sales AI assistant',d:'An internal sales analytics app where staff ask questions in plain English and get exact answers as KPI cards, tables and charts. Role-based access is enforced on the server, and the AI never writes SQL: it calls seven analytics tools so no number is invented.',s:[['3','user roles'],['7','analytics tools'],['40','automated tests']],tg:['FastAPI','React','PostgreSQL','Claude API','Streamlit','Docker'],r:'sales-ai-assistant',cs:'cs-sales',live:'https://sales-ai-assistant.streamlit.app'},
+{k:'Research · Explainable ML',t:'AI agent adoption, AI skills and workplace productivity',d:'An empirical study of 523 employees in 16 countries: does using AI agents raise productivity, and for whom? Regression, a 13-model machine learning benchmark and SHAP show that heavier usage pays off only for people with AI skills.',s:[['523','employees surveyed'],['+23%','at very high usage'],['0.86','AUC']],tg:['Statistics','scikit-learn','XGBoost','SHAP','Python'],cs:'cs-ai',nocode:1}];
+document.getElementById('proj').innerHTML=P.map(p=>`<div class="tile${p.w?' wide':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div><div class="tags">${p.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="links"><a href="#${esc(p.cs)}">Read case study ↓</a>${p.nocode?'':`<a href="https://github.com/iammdsajedulislam/${esc(p.r)}">View code →</a>`}${p.live?`<a href="${esc(p.live)}">Open live site ↗</a>`:''}</div></div>`).join('');
 
 const J=[
 {t:'Senior Manager, Business Development',a:[2023,10],b:null,sh:'Senior Manager',u:['Lead a team of four, setting targets, coaching and reviewing KPIs through cluster dashboards.','Designed and rolled out zero-based distribution across the cluster, rebuilding distributor coverage and resource allocation with on-cycle distributor payments.','Built a channel-wise GA plan with daily follow-up: retail GA contribution up 2%, GA quality up 3.2%.','Design monthly and quarterly cluster sales strategies and drive corrective action on underperformance.']},
